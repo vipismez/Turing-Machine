@@ -1,0 +1,18 @@
+{
+  "name": "Busy Beaver Champion (2,2)",
+  "description": "经典2状态忙碌海狸冠军机",
+  "state_count": 2,
+  "states": ["A", "B", "HALT"],
+  "alphabet": ["0", "1"],
+  "blank_symbol": "0",
+  "start_state": "A",
+  "halt_states": ["HALT"],
+  "initial_tape": ["0"],
+  "initial_head": 0,
+  "transitions": [
+    {"state": "A", "read": "0", "next_state": "B", "write": "1", "move": "R"},
+    {"state": "A", "read": "1", "next_state": "B", "write": "1", "move": "L"},
+    {"state": "B", "read": "0", "next_state": "A", "write": "1", "move": "L"},
+    {"state": "B", "read": "1", "next_state": "HALT", "write": "1", "move": "R"}
+  ]
+}

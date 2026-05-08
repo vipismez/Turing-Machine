@@ -1,0 +1,22 @@
+{
+  "name": "Busy Beaver Champion (4,2)",
+  "description": "经典4状态忙碌海狸构造（107步停机）",
+  "state_count": 4,
+  "states": ["A", "B", "C", "D", "HALT"],
+  "alphabet": ["0", "1"],
+  "blank_symbol": "0",
+  "start_state": "A",
+  "halt_states": ["HALT"],
+  "initial_tape": ["0"],
+  "initial_head": 0,
+  "transitions": [
+    {"state": "A", "read": "0", "next_state": "B", "write": "1", "move": "R"},
+    {"state": "A", "read": "1", "next_state": "B", "write": "1", "move": "L"},
+    {"state": "B", "read": "0", "next_state": "A", "write": "1", "move": "L"},
+    {"state": "B", "read": "1", "next_state": "C", "write": "0", "move": "L"},
+    {"state": "C", "read": "0", "next_state": "HALT", "write": "1", "move": "R"},
+    {"state": "C", "read": "1", "next_state": "D", "write": "1", "move": "L"},
+    {"state": "D", "read": "0", "next_state": "D", "write": "1", "move": "R"},
+    {"state": "D", "read": "1", "next_state": "A", "write": "0", "move": "R"}
+  ]
+}

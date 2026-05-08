@@ -1,0 +1,20 @@
+{
+  "name": "6-State Busy Beaver Style",
+  "description": "六状态示例：Busy Beaver 风格写入机（演示长轨迹）",
+  "state_count": 6,
+  "states": ["q0", "q1", "q2", "q3", "q4", "q5", "q_halt"],
+  "alphabet": ["0", "1"],
+  "blank_symbol": "0",
+  "start_state": "q0",
+  "halt_states": ["q_halt"],
+  "initial_tape": ["0"],
+  "initial_head": 0,
+  "transitions": [
+    {"state": "q0", "read": "0", "next_state": "q1", "write": "1", "move": "R"},
+    {"state": "q1", "read": "0", "next_state": "q2", "write": "1", "move": "L"},
+    {"state": "q2", "read": "1", "next_state": "q3", "write": "1", "move": "L"},
+    {"state": "q3", "read": "0", "next_state": "q4", "write": "1", "move": "R"},
+    {"state": "q4", "read": "1", "next_state": "q5", "write": "1", "move": "R"},
+    {"state": "q5", "read": "0", "next_state": "q_halt", "write": "1", "move": "N"}
+  ]
+}

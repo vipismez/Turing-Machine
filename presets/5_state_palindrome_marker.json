@@ -1,0 +1,20 @@
+{
+  "name": "5-State Binary Pattern Writer",
+  "description": "五状态示例：在二进制纸带上写入固定模式后停机",
+  "state_count": 5,
+  "states": ["q0", "q1", "q2", "q3", "q4", "q_halt"],
+  "alphabet": ["0", "1"],
+  "blank_symbol": "0",
+  "start_state": "q0",
+  "halt_states": ["q_halt"],
+  "initial_tape": ["0", "0", "0", "0", "0", "0"],
+  "initial_head": 0,
+  "transitions": [
+    {"state": "q0", "read": "0", "next_state": "q1", "write": "1", "move": "R"},
+    {"state": "q1", "read": "0", "next_state": "q2", "write": "1", "move": "R"},
+    {"state": "q2", "read": "0", "next_state": "q3", "write": "0", "move": "R"},
+    {"state": "q3", "read": "0", "next_state": "q4", "write": "1", "move": "L"},
+    {"state": "q4", "read": "0", "next_state": "q_halt", "write": "0", "move": "N"},
+    {"state": "q4", "read": "1", "next_state": "q_halt", "write": "1", "move": "N"}
+  ]
+}
